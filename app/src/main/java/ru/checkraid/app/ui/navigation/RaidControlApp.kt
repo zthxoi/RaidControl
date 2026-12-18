@@ -155,7 +155,14 @@ private fun RaidNavHost(
             ChecklistsScreen(viewModel = viewModel)
         }
         composable(Screen.Map.route) {
-            MapScreen()
+            MapScreen(
+                viewModel = viewModel,
+                onRaidClick = { raidId ->
+                    navController.navigate(
+                        Screen.AddRaid.createRoute(raidId)
+                    )
+                }
+            )
         }
         composable(Screen.Settings.route) {
             SettingsScreen(viewModel = viewModel)

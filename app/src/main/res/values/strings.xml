@@ -112,5 +112,10 @@
     <string name="photo_preview_loading">Фото</string>
     <string name="photo_save_error">Не удалось сохранить фотографию. Выберите её ещё раз.</string>
     <string name="photo_preview_error">Не удалось загрузить фото</string>
+    <string name="map_empty">Пока нет рейдов. Создайте рейд, чтобы он появился на карте.</string>
+    <string name="map_loading">Определяем координаты магазинов…</string>
+    <string name="map_unlocated">Не удалось определить координаты. Проверьте адреса и город в настройках.</string>
+    <string name="map_locations_count">На карте: %1$d из %2$d рейдов</string>
+    <string name="map_open_raid">Открыть рейд</string>
 
 </resources>

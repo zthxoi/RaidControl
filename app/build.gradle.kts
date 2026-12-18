@@ -62,4 +62,6 @@ dependencies {
 
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.compose.animation:animation")
+    implementation("org.maplibre.gl:android-sdk:11.13.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
 }

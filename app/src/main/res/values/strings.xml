@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">RaidControl</string>
+    <string name="app_name">Тайный чек</string>
 
     <!-- Навигация -->
     <string name="nav_raids">Рейды</string>
@@ -79,4 +79,38 @@
     <string name="settings_notifications_title">Уведомления о рейдах</string>
     <string name="settings_notifications_desc">Напоминания о запланированных контрольных закупках.</string>
     <string name="settings_saved_message">Настройки сохранены</string>
+    <!-- Сетевой справочник -->
+    <string name="directory_open">Найти товар в справочнике</string>
+    <string name="directory_title">Справочник товаров</string>
+    <string name="directory_query_label">Название товара</string>
+    <string name="directory_search_action">Найти</string>
+    <string name="directory_enter_query">Введите название товара</string>
+    <string name="directory_loading">Загружаем товары...</string>
+    <string name="directory_no_results">Ничего не найдено</string>
+    <string name="directory_error">Не удалось загрузить справочник</string>
+    <string name="directory_brand_format">Производитель: %1$s</string>
+    <string name="directory_barcode_format">Штрихкод: %1$s</string>
+    <string name="directory_hint">Нажмите на товар, чтобы добавить его в рейд</string>
+    <string name="notification_channel_name">Напоминания о рейдах</string>
+    <string name="notification_channel_description">Напоминания о запланированных контрольных закупках.</string>
+    <string name="notification_raid_title">Напоминание о рейде</string>
+    <string name="notification_raid_message">Запланирован рейд в магазине «%1$s» на %2$s.</string>
+    <string name="notification_test_title">RaidControl</string>
+    <string name="notification_test_message">Тестовое уведомление. Канал уведомлений работает.</string>
+    <string name="notification_test_button">Проверить уведомления</string>
+    <string name="notification_test_sent">Тестовое уведомление отправлено</string>
+    <string name="photo_receipt_title">Фото чека</string>
+    <string name="photo_product_title">Фото товара</string>
+    <string name="photo_options_title">Добавить фотографию</string>
+    <string name="photo_options_description">Сделайте снимок камерой или выберите существующую фотографию.</string>
+    <string name="photo_take">Сделать фото</string>
+    <string name="photo_choose">Выбрать фото</string>
+    <string name="photo_add">Добавить фото</string>
+    <string name="photo_change">Изменить фото</string>
+    <string name="photo_remove">Удалить фото</string>
+    <string name="photo_preview_description">Предпросмотр фотографии</string>
+    <string name="photo_preview_loading">Фото</string>
+    <string name="photo_save_error">Не удалось сохранить фотографию. Выберите её ещё раз.</string>
+    <string name="photo_preview_error">Не удалось загрузить фото</string>
+
 </resources>

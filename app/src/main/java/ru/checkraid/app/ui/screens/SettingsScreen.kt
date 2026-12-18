@@ -27,11 +27,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import ru.checkraid.app.R
 import ru.checkraid.app.data.prefs.UserSettings
+import ru.checkraid.app.notifications.RaidNotificationManager
 import ru.checkraid.app.ui.viewmodel.RaidViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,7 +48,9 @@ fun SettingsScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val savedMessage = stringResource(R.string.settings_saved_message)
+    val testNotificationMessage = stringResource(R.string.notification_test_sent)
 
     LaunchedEffect(savedSettings) {
         inspector = savedSettings.defaultInspector
@@ -142,6 +146,19 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = stringResource(R.string.action_save))
+            }
+
+            Button(
+                onClick = {
+                    RaidNotificationManager.showTestNotification(context)
+                    scope.launch {
+                        snackbarHostState.showSnackbar(testNotificationMessage)
+                    }
+                },
+                enabled = notificationsEnabled,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = stringResource(R.string.notification_test_button))
             }
         }
     }

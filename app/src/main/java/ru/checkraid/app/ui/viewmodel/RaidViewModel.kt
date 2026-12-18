@@ -16,8 +16,10 @@ import ru.checkraid.app.data.local.entity.ProductCheck
 import ru.checkraid.app.data.local.entity.Raid
 import ru.checkraid.app.data.prefs.UserPreferences
 import ru.checkraid.app.data.prefs.UserSettings
+import ru.checkraid.app.notifications.RaidNotificationManager
 
 class RaidViewModel(application: Application) : AndroidViewModel(application) {
+    private val appContext = application.applicationContext
     private val db = AppDatabase.getInstance(application)
     private val raidDao = db.raidDao()
     private val productCheckDao = db.productCheckDao()
@@ -39,10 +41,19 @@ class RaidViewModel(application: Application) : AndroidViewModel(application) {
     fun createRaidWithProducts(raid: Raid, products: List<ProductCheck>, onDone: () -> Unit) {
         viewModelScope.launch {
             val newRaidId = raidDao.insert(raid)
+
             if (products.isNotEmpty()) {
                 val linkedProducts = products.map { it.copy(id = 0, raidId = newRaidId) }
                 productCheckDao.insertAll(linkedProducts)
             }
+
+            if (userPreferences.loadSettings().notificationsEnabled) {
+                RaidNotificationManager.scheduleReminder(
+                    appContext,
+                    raid.copy(id = newRaidId)
+                )
+            }
+
             onDone()
         }
     }
@@ -50,6 +61,12 @@ class RaidViewModel(application: Application) : AndroidViewModel(application) {
     fun updateRaid(raid: Raid, onDone: () -> Unit) {
         viewModelScope.launch {
             raidDao.update(raid)
+            RaidNotificationManager.cancelReminder(appContext, raid.id)
+
+            if (userPreferences.loadSettings().notificationsEnabled) {
+                RaidNotificationManager.scheduleReminder(appContext, raid)
+            }
+
             onDone()
         }
     }
@@ -57,6 +74,7 @@ class RaidViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteRaid(raid: Raid) {
         viewModelScope.launch {
             raidDao.delete(raid)
+            RaidNotificationManager.cancelReminder(appContext, raid.id)
         }
     }
 
@@ -108,9 +126,17 @@ class RaidViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // --- SharedPreferences ---
+    // --- SharedPreferences and reminder settings ---
     fun saveUserSettings(settings: UserSettings) {
         userPreferences.saveSettings(settings)
         _userSettings.value = userPreferences.loadSettings()
+
+        if (settings.notificationsEnabled) {
+            raids.value
+                .filter { it.result == Raid.RESULT_PLANNED }
+                .forEach { RaidNotificationManager.scheduleReminder(appContext, it) }
+        } else {
+            raids.value.forEach { RaidNotificationManager.cancelReminder(appContext, it.id) }
+        }
     }
 }
